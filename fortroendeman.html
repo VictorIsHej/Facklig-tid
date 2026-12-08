@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Begäran facklig tid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE: lugn, formell blankett – samma familj som Korta ledigheter.
+   IDEA: den tryckta blanketten med numrerade delar 1–4, i telefonformat.
+   PICTURE: själva formuläret; numrerade delar med stora siffror.
+   COLOUR/TYPE: petrol #0a5b70 på ljusgrått, Archivo rubriker + IBM Plex Sans.
+   LAYOUT: en kolumn, max 760px, skickaruta sist; inställningar på #installningar. */
+:root{--bg:#edf1f4;--surface:#fff;--surface-2:#f5f7f9;--ink:#15212b;--muted:#596876;--line:#d5dde4;--accent:#0a5b70;--accent-ink:#fff;--accent-soft:#d9ebf0;--ok:#2b7a4b;--ok-soft:#dcefe3;--warn:#975a00;--warn-soft:#fbeacb;--over:#b12a20;--over-soft:#fadfdb;--fd:"Archivo","Arial Narrow",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e151b;--surface:#16202a;--surface-2:#1b2732;--ink:#e4ecf2;--muted:#98a9b8;--line:#2a3845;--accent:#5cb6cd;--accent-ink:#04222b;--accent-soft:#163541;--ok:#6dc390;--ok-soft:#163024;--warn:#f2b44c;--warn-soft:#3a2b10;--over:#ff8b80;--over-soft:#3f1b18;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e151b;--surface:#16202a;--surface-2:#1b2732;--ink:#e4ecf2;--muted:#98a9b8;--line:#2a3845;--accent:#5cb6cd;--accent-ink:#04222b;--accent-soft:#163541;--ok:#6dc390;--ok-soft:#163024;--warn:#f2b44c;--warn-soft:#3a2b10;--over:#ff8b80;--over-soft:#3f1b18;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);font-stretch:88%;letter-spacing:-.01em;line-height:1.12;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--accent);color:var(--accent-ink)}
+.top-in{max-width:760px;margin:0 auto;padding:22px 18px 16px}
+.kicker{margin:0 0 6px;font-size:14px;font-weight:500;opacity:.85}
+.top h1{font-size:clamp(26px,6vw,36px);font-weight:780}
+.tabs{max-width:760px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+.tab{padding:11px 12px 10px;border-bottom:3px solid transparent;color:inherit;opacity:.8;text-decoration:none;font-weight:500;white-space:nowrap}
+.tab[aria-current=page]{opacity:1;border-bottom-color:currentColor;font-weight:600}
+</style>
+<header class="top">
+  <div class="top-in">
+    <p class="kicker" id="h-klubb">&nbsp;</p>
+    <h1 id="h-title">Begäran om betald ledighet för fackligt uppdrag</h1>
+  </div>
+  <nav class="tabs" aria-label="Vyer">
+    <a class="tab" href="#begaran" data-view="begaran">Ny begäran</a>
+    <a class="tab" href="#aterrapport" data-view="aterrapport">Återrapportera tid</a>
+    <a class="tab hide" href="#installningar" data-view="installningar" id="tab-admin">Inställningar</a>
+  </nav>
+</header>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:18px 14px 120px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.pad{padding:18px}
+.sec>header{display:flex;align-items:center;gap:14px;padding:16px 18px 4px}
+.no{font-family:var(--fd);font-stretch:80%;font-weight:800;font-size:40px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;min-width:28px}
+.sec h2{font-size:22px;font-weight:740}
+.sec .body{padding:10px 18px 18px}
+.sec h3{font-size:15px;font-family:var(--fb);font-weight:600;margin:18px 0 8px}
+.lead{margin:0 0 4px;color:var(--muted);font-size:14.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px}
+.span2{grid-column:1/-1}
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.grid .half{grid-column:auto}}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld>span,.fld legend{font-size:14px;font-weight:600}
+.fld em,.opt{font-weight:400;font-style:normal;color:var(--muted)}
+.req{color:var(--over);font-weight:600}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=time],input[type=number],input:not([type]),select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:46px;width:100%;font-size:16px}
+textarea{min-height:96px;resize:vertical;line-height:1.45}
+.miss{border-color:var(--over)!important;box-shadow:0 0 0 2px var(--over-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:10px 16px;min-height:44px;font-weight:500;cursor:pointer;text-decoration:none;color:var(--ink);line-height:1.2}
+.btn:hover{background:var(--surface-2)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn-primary:hover{background:var(--accent);filter:brightness(1.08)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--accent)}
+.btn-ghost:hover{background:var(--accent-soft)}
+.btn-x{background:transparent;border:0;color:var(--muted);font-size:22px;line-height:1;width:44px;height:44px;border-radius:8px;cursor:pointer}
+.btn-x:hover{background:var(--over-soft);color:var(--over)}
+.btn-sm{min-height:36px;padding:6px 12px;font-size:14px}
+.note{background:var(--accent-soft);border-radius:9px;padding:11px 13px;font-size:14.5px;margin:12px 0 0}
+.note.warn{background:var(--warn-soft)}
+.note.bad{background:var(--over-soft)}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+details.about summary{cursor:pointer;font-weight:600;padding:14px 18px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.about summary::after{content:"Visa";color:var(--accent);font-weight:500}
+details.about[open] summary::after{content:"Dölj"}
+details.about .txt{padding:0 18px 16px;font-size:15px}
+details.about .txt p{margin:0 0 10px;max-width:68ch}
+</style>
+<main id="main"><div class="card pad">Laddar formuläret…</div></main>
+
+<style>
+.persons{display:grid;gap:10px}
+.person{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 96px 96px 44px;gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.person .fld>span{font-size:12.5px;font-weight:600;color:var(--muted)}
+.person.rep{grid-template-columns:minmax(0,1.2fr) 110px minmax(0,1.6fr) 44px}
+.person{position:relative}
+@media (max-width:620px){.person,.person.rep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.person .p-name,.person .p-upp,.person.rep .p-dev{grid-column:1/-1}.person .p-name{margin-right:40px}.person .btn-x{position:absolute;top:6px;right:4px}}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:6px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chipbtn{border:1px dashed var(--accent);background:transparent;color:var(--accent);border-radius:99px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.chipbtn:hover{background:var(--accent-soft)}
+.sum{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.sum b{font-family:var(--fd);font-stretch:85%;font-size:26px;font-variant-numeric:tabular-nums}
+.checks{display:grid;gap:4px}
+.check{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:9px;overflow:hidden;width:max-content;max-width:100%}
+.seg label{padding:9px 16px;min-height:44px;cursor:pointer;font-weight:500;display:flex;align-items:center;border-right:1px solid var(--line)}
+.seg label:last-child{border-right:0}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--accent);color:var(--accent-ink)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+.qs{display:grid;gap:16px}
+</style>
+
+<style>
+.send{border:2px solid var(--accent)}
+.send .body{padding:16px 18px 18px}
+.todo{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.todo button{background:none;border:0;padding:4px 0;color:var(--over);text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.ready{color:var(--ok);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.addr{font-size:13.5px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+pre.preview{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:420px;overflow:auto;margin:10px 0 0}
+details.pv summary{cursor:pointer;color:var(--accent);font-weight:500;margin-top:14px}
+.copybox{width:100%;min-height:160px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.foot{max-width:760px;margin:0 auto;padding:0 18px 40px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;z-index:60;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:500;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* Inställningar */
+.ad h2{font-size:20px;font-weight:740;margin-bottom:4px}
+.ad .card>p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.qrow{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px;background:var(--surface-2)}
+.qrow .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.qrow select{width:auto;min-height:40px}
+.mini{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
+.pvbar{position:sticky;top:0;z-index:10;background:var(--warn-soft);border-bottom:1px solid var(--line);padding:10px 14px;text-align:center;font-size:14.5px}
+.pvbar a{color:inherit;font-weight:600}
+</style>
+<footer class="foot"><span>Inga uppgifter sparas på sidan. Begäran skickas från ditt eget mejlprogram.</span><a href="#installningar">Inställningar</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="cfg">
+{
+  "klubb": "Handels klubb, Adlibris Morgongåva",
+  "mottagareNamn": "personalansvariga på Adlibris Morgongåva",
+  "till": "",
+  "kopia": "",
+  "dold": "",
+  "amne": "Begäran facklig tid {datum} – {klubb}",
+  "amneRapport": "Återrapport facklig tid {arende}",
+  "dagarInnan": 5,
+  "annatTillatet": true,
+  "fortroendeman": [],
+  "uppdrag": ["Ordförande", "Vice ordförande", "Sekreterare", "Kassör", "Styrelseledamot", "Suppleant", "Förtroendeman"],
+  "typer": ["Förhandling eller överläggning som arbetsgivaren kallat till", "Förhandling som facket påkallat", "Förberedelse inför förhandling", "Enskilt medlemsärende", "Klubb- eller styrelsemöte", "Facklig utbildning"],
+  "fragor": [
+    {"id": "q1", "del": 2, "text": "Beskriv kort ärendet", "typ": "lang", "krav": true},
+    {"id": "q2", "del": 2, "text": "Avser ledigheten verksamhet på den egna arbetsplatsen?", "typ": "val", "val": ["Ja", "Nej", "Delvis"], "krav": true},
+    {"id": "q3", "del": 2, "text": "Om nej eller delvis: vad avser den?", "typ": "kort", "krav": true, "visaOm": {"id": "q2", "svar": ["Nej", "Delvis"]}},
+    {"id": "q4", "del": 2, "text": "Hänvisning till kallelse eller förhandlingsprotokoll, om sådant finns", "typ": "kort", "krav": false},
+    {"id": "q5", "del": 3, "text": "Varför behövs det antal förtroendemän som anges i del 1? Vilken roll har var och en?", "typ": "lang", "krav": true},
+    {"id": "q6", "del": 3, "text": "Vad ska förberedelsen bestå av, och varför behövs den angivna tiden?", "typ": "lang", "krav": false},
+    {"id": "q7", "del": 3, "text": "Finns underlag från arbetsgivaren som förberedelsen bygger på? Vilket?", "typ": "kort", "krav": false},
+    {"id": "q8", "del": 3, "text": "Medverkar ombud från Handels avdelning? Om ja, vilken del sköter ombudet?", "typ": "kort", "krav": false},
+    {"id": "q9", "del": 3, "text": "Kan ledigheten förläggas så att den påverkar driften så lite som möjligt? Förslag:", "typ": "lang", "krav": false},
+    {"id": "q10", "del": 3, "text": "Övrigt facket vill framföra", "typ": "lang", "krav": false}
+  ],
+  "intro": "Underlaget används när den lokala fackliga organisationen begär betald ledighet för fackligt uppdrag. Det ger båda parter samma bild av vad ledigheten avser och hur mycket tid som behövs.\n\nEnligt förtroendemannalagen (6 §) ska ledigheten vara den som fordras för uppdraget och skälig med hänsyn till förhållandena på arbetsplatsen. Lön utgår (7 §) för facklig verksamhet som avser den egna arbetsplatsen. Ledighetens omfattning och förläggning bestäms efter överläggning mellan arbetsgivaren och den lokala fackliga organisationen.\n\nUnderlaget är ett stöd för den överläggningen och ersätter den inte. Använd en begäran per ärende. Löpande uppdrag kan begäras för en period, till exempel en månad. Arbetsgivaren lämnar skriftligt besked med ett ärendenummer som ni anger när ni återrapporterar uttagen tid."
+}
+</script>
+
+<script>
+"use strict";
+{
+const PRISTINE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const parseYmd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const todayStr = () => ymd(new Date());
+const RE_DATE = /^\d{4}-\d{2}-\d{2}$/, RE_TIME = /^\d{2}:\d{2}$/;
+const uid = () => "q" + Math.random().toString(36).slice(2, 8);
+
+/* ---------- Svenska helgdagar och arbetsdagar ---------- */
+function easter(y){
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+    g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+    l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+    mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(y, mo - 1, da);
+}
+const holCache = new Map();
+function holidays(y){
+  if (holCache.has(y)) return holCache.get(y);
+  const s = new Set(), e = easter(y), off = n => ymd(new Date(e.getFullYear(), e.getMonth(), e.getDate() + n));
+  [y + "-01-01", y + "-01-06", off(-2), off(1), y + "-05-01", off(39), y + "-06-06", y + "-12-24", y + "-12-25", y + "-12-26", y + "-12-31"].forEach(d => s.add(d));
+  for (let d = 19; d <= 25; d++){ const dt = new Date(y, 5, d); if (dt.getDay() === 5) s.add(ymd(dt)); }
+  holCache.set(y, s); return s;
+}
+function isWorkday(s){ const d = parseYmd(s).getDay(); return d !== 0 && d !== 6 && !holidays(+s.slice(0, 4)).has(s); }
+/* Arbetsdagar från och med idag till dagen före ledigheten */
+function workdaysBefore(from, to){
+  let n = 0, guard = 0; const d = parseYmd(from), end = parseYmd(to);
+  while (d < end && guard++ < 800){ if (isWorkday(ymd(d))) n++; d.setDate(d.getDate() + 1); }
+  return n;
+}
+
+/* ===== FORMAT-START: samma textformat som registret läser in – ändra inte utan att ändra registret ===== */
+const num = s => { const m = String(s ?? "").replace(/\s/g, "").replace(",", ".").match(/-?\d+(?:\.\d+)?/); return m ? +m[0] : 0; };
+const fmtH = n => (Math.round((+n || 0) * 100) / 100).toLocaleString("sv-SE", { maximumFractionDigits: 2 });
+const clean1 = s => String(s ?? "").replace(/[\r\n\t]+/g, " ").replace(/\|/g, "/").replace(/\s{2,}/g, " ").trim();
+const cleanT = s => clean1(s).replace(/;/g, ",");
+function answerLines(a){
+  const t = String(a ?? "").replace(/\r/g, "").trim();
+  if (!t) return ["–"];
+  return t.split("\n").map(l => l.replace(/^\s*»/, "›").replace(/^\s*[—–-]*\s*(slut på)/i, "($1)").replace(/^\s*([1-4])\.(\s+(UPPGIFTER OM BEGÄRAN|VAD LEDIGHETEN AVSER|OMFATTNING OCH MOTIVERING|SKICKAD AV)\s*)$/i, "$1)$2"));
+}
+const HDR = {
+  req: "BEGÄRAN OM BETALD LEDIGHET FÖR FACKLIGT UPPDRAG", rep: "ÅTERRAPPORT – FAKTISKT UTTAGEN FACKLIG TID",
+  s1: "1. UPPGIFTER OM BEGÄRAN", s2: "2. VAD LEDIGHETEN AVSER", s3: "3. OMFATTNING OCH MOTIVERING", s4: "4. SKICKAD AV",
+  endReq: "— Slut på begäran —", endRep: "— Slut på återrapport —"
+};
+function datesText(a, b){ return a + (b && b !== a ? " till " + b : ""); }
+function buildRequestText(d, meta){
+  const P = d.persons.filter(p => clean1(p.name));
+  const sum = P.reduce((s, p) => s + num(p.hours), 0), sumPrep = P.reduce((s, p) => s + num(p.prep), 0);
+  const L = [HDR.req, "", HDR.s1,
+    "Facklig organisation / klubb: " + clean1(d.klubb),
+    "Kontaktperson: " + clean1(d.kontakt),
+    "Telefon: " + clean1(d.telefon)];
+  if (clean1(d.mejl)) L.push("Mejl: " + clean1(d.mejl));
+  L.push("Datum för begäran: " + meta.today, "Datum för ledigheten: " + datesText(d.dateFrom, d.dateTo),
+    "Klockslag: " + (d.tFrom && d.tTo ? d.tFrom + "–" + d.tTo : "ej angivet"));
+  if (meta.short) L.push("Kort varsel: " + meta.days + " arbetsdagar före ledigheten (riktlinje " + meta.limit + ")");
+  L.push("", "Förtroendemän som begär ledighet:");
+  for (const p of P) L.push("- " + clean1(p.name) + " | " + (clean1(p.uppdrag) || "–") + " | " + fmtH(num(p.hours)) + " h | varav förberedelse " + fmtH(num(p.prep)) + " h");
+  L.push("Summa: " + fmtH(sum) + " h, varav förberedelse " + fmtH(sumPrep) + " h");
+  const typer = d.typer.map(cleanT).concat(d.annatOn ? ["Annat"] : []);
+  L.push("", HDR.s2, "Typ av fackligt arbete: " + (typer.join("; ") || "–"));
+  if (d.annatOn) L.push("Annat: " + (clean1(d.annat) || "–"));
+  for (const q of meta.questions.filter(q => q.del === 2)) L.push("", "» " + clean1(q.text), ...answerLines(d.answers[q.id]));
+  L.push("", HDR.s3);
+  for (const q of meta.questions.filter(q => q.del === 3)) L.push("", "» " + clean1(q.text), ...answerLines(d.answers[q.id]));
+  L.push("", HDR.s4, "Namn och uppdrag: " + clean1(d.signatur), "Datum: " + meta.today, "Underskrift: skickad från avsändarens egen mejl", "", HDR.endReq);
+  return L.join("\n");
+}
+function buildReportText(r, meta){
+  const P = r.persons.filter(p => clean1(p.name));
+  const sum = P.reduce((s, p) => s + num(p.actual), 0);
+  const L = [HDR.rep, "Ärende: " + (clean1(r.arende).toUpperCase() || "ej angivet"), "Facklig organisation / klubb: " + clean1(r.klubb),
+    "Datum för ledigheten: " + datesText(r.dateFrom, r.dateTo), "", "Förtroendemän:"];
+  for (const p of P) L.push("- " + clean1(p.name) + " | uttaget " + fmtH(num(p.actual)) + " h | avvikelse: " + (clean1(p.dev) || "ingen"));
+  L.push("Summa uttaget: " + fmtH(sum) + " h", "", "Skickad av: " + clean1(r.signatur), "Datum: " + meta.today, "", HDR.endRep);
+  return L.join("\n");
+}
+/* ===== FORMAT-END ===== */
+
+/* ---------- Inställningar ---------- */
+function normCfg(raw){
+  const c = raw && typeof raw === "object" ? raw : {};
+  const str = (v, d) => typeof v === "string" ? v : d;
+  const list = v => Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean) : [];
+  const out = {
+    klubb: str(c.klubb, ""), mottagareNamn: str(c.mottagareNamn, "arbetsgivaren"),
+    till: str(c.till, ""), kopia: str(c.kopia, ""), dold: str(c.dold, ""),
+    amne: str(c.amne, "Begäran facklig tid {datum}"), amneRapport: str(c.amneRapport, "Återrapport facklig tid {arende}"),
+    dagarInnan: Number.isFinite(+c.dagarInnan) ? Math.max(0, Math.min(60, Math.round(+c.dagarInnan))) : 5,
+    annatTillatet: c.annatTillatet !== false,
+    fortroendeman: Array.isArray(c.fortroendeman) ? c.fortroendeman.filter(p => p && String(p.namn || "").trim()).map(p => ({ namn: String(p.namn).trim(), uppdrag: String(p.uppdrag || "").trim() })) : [],
+    uppdrag: list(c.uppdrag), typer: list(c.typer),
+    fragor: Array.isArray(c.fragor) ? c.fragor.filter(q => q && String(q.text || "").trim()).map(q => ({
+      id: String(q.id || uid()), del: +q.del === 3 ? 3 : 2, text: String(q.text).trim(),
+      typ: ["lang", "kort", "val"].includes(q.typ) ? q.typ : "lang",
+      val: list(q.val), krav: !!q.krav,
+      visaOm: q.visaOm && q.visaOm.id ? { id: String(q.visaOm.id), svar: list(q.visaOm.svar) } : null
+    })) : [],
+    intro: str(c.intro, "")
+  };
+  out.fragor.forEach(q => { if (q.typ === "val" && !q.val.length) q.val = ["Ja", "Nej"]; });
+  return out;
+}
+let CFG_ERR = "";
+let CFG = (() => { try { return normCfg(JSON.parse($("#cfg").textContent)); } catch (e) { CFG_ERR = "Inställningarna i filen kunde inte läsas. Öppna Inställningar och spara om."; return normCfg({}); } })();
+let PREVIEW = false;
+
+/* ---------- Utkast ---------- */
+const KEY = "ft-fortroendeman-kontakt";
+function remembered(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+function remember(){ try { localStorage.setItem(KEY, JSON.stringify({ klubb: D.klubb, kontakt: D.kontakt, telefon: D.telefon, mejl: D.mejl, signatur: D.signatur })); } catch (e) {} }
+const emptyPerson = () => ({ name: "", uppdrag: "", hours: "", prep: "" });
+function freshDraft(){
+  const r = remembered();
+  return { klubb: r.klubb || CFG.klubb, kontakt: r.kontakt || "", telefon: r.telefon || "", mejl: r.mejl || "", dateFrom: "", dateTo: "", tFrom: "", tTo: "",
+    persons: [emptyPerson()], typer: [], annatOn: false, annat: "", answers: {}, signatur: r.signatur || "" };
+}
+function freshReport(){
+  const r = remembered();
+  return { arende: "", klubb: r.klubb || CFG.klubb, dateFrom: "", dateTo: "", persons: [{ name: "", actual: "", dev: "" }], signatur: r.signatur || "" };
+}
+let D = freshDraft(), R = freshReport(), tried = false, triedR = false, view = "begaran", A = null;
+const main = $("#main");
+
+/* ---------- Små hjälpare ---------- */
+let tt;
+function toast(m){ const t = $("#toast"); t.textContent = m; t.className = "show"; clearTimeout(tt); tt = setTimeout(() => { t.className = ""; }, 3400); }
+const addrList = s => String(s || "").split(/[;,\s]+/).filter(Boolean);
+function mailto(subject, body){
+  const q = [];
+  if (addrList(CFG.kopia).length) q.push("cc=" + encodeURIComponent(addrList(CFG.kopia).join(",")));
+  if (addrList(CFG.dold).length) q.push("bcc=" + encodeURIComponent(addrList(CFG.dold).join(",")));
+  q.push("subject=" + encodeURIComponent(subject), "body=" + encodeURIComponent(body));
+  return "mailto:" + addrList(CFG.till).join(",") + "?" + q.join("&");
+}
+async function copyText(text, host){
+  try { await navigator.clipboard.writeText(text); toast("Kopierat – klistra in i ett nytt mejl"); }
+  catch (e) {
+    host.innerHTML = '<p class="muted" style="margin:10px 0 0">Kopieringen blockerades. Markera texten nedan och kopiera den.</p><textarea class="copybox" readonly></textarea>';
+    const ta = $("textarea", host); ta.value = text; ta.focus(); ta.select();
+  }
+}
+function visibleQs(answers){
+  return CFG.fragor.filter(q => !q.visaOm || q.visaOm.svar.includes(answers[q.visaOm.id] || ""));
+}
+function shortInfo(dateFrom){
+  if (!RE_DATE.test(dateFrom)) return null;
+  const t = todayStr(); if (dateFrom < t) return { past: true };
+  const days = workdaysBefore(t, dateFrom);
+  return { days, short: days < CFG.dagarInnan };
+}
+
+/* ---------- Ny begäran ---------- */
+function field(k, label, type, extra = ""){
+  return `<label class="fld${extra.includes("span2") ? " span2" : ""}"><span>${label}</span><input ${type ? `type="${type}"` : ""} data-k="${k}" id="f-${k}" ${extra.replace("span2", "")}></label>`;
+}
+function qHTML(q){
+  const lab = `${esc(q.text)}${q.krav ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="opt">(valfritt)</span>'}`;
+  if (q.typ === "val") return `<fieldset class="fld" data-qwrap="${esc(q.id)}" id="q-${esc(q.id)}"><legend>${lab}</legend><div class="seg">${q.val.map(v => `<label><input type="radio" name="q-${esc(q.id)}" data-q="${esc(q.id)}" value="${esc(v)}">${esc(v)}</label>`).join("")}</div></fieldset>`;
+  if (q.typ === "kort") return `<label class="fld" data-qwrap="${esc(q.id)}"><span>${lab}</span><input type="text" data-q="${esc(q.id)}" id="q-${esc(q.id)}"></label>`;
+  return `<label class="fld" data-qwrap="${esc(q.id)}"><span>${lab}</span><textarea data-q="${esc(q.id)}" id="q-${esc(q.id)}" rows="3"></textarea></label>`;
+}
+function renderRequest(){
+  const q2 = CFG.fragor.filter(q => q.del === 2), q3 = CFG.fragor.filter(q => q.del === 3);
+  main.innerHTML = `${CFG_ERR ? `<div class="note bad">${esc(CFG_ERR)}</div>` : ""}
+  ${CFG.intro ? `<details class="card about"><summary>Om underlaget och hur det går till</summary><div class="txt">${CFG.intro.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join("")}<p>Lämna begäran till ${esc(CFG.mottagareNamn)} senast <b>${CFG.dagarInnan} arbetsdagar</b> före ledigheten, eller så snart som möjligt vid akuta ärenden.</p></div></details>` : ""}
+  <form id="f" novalidate>
+  <section class="card sec" aria-labelledby="h1s"><header><span class="no">1</span><h2 id="h1s">Uppgifter om begäran</h2></header><div class="body">
+    <div class="grid">
+      ${field("klubb", 'Facklig organisation / klubb <span class="req">*</span>', "text", "span2")}
+      ${field("kontakt", 'Kontaktperson <span class="req">*</span>', "text", 'autocomplete="name"')}
+      ${field("telefon", 'Telefon <span class="req">*</span>', "tel", 'autocomplete="tel"')}
+      ${field("mejl", 'Mejl för svar <em>(valfritt)</em>', "email", 'span2 autocomplete="email"')}
+      ${field("dateFrom", 'Datum för ledigheten <span class="req">*</span>', "date")}
+      ${field("dateTo", 'Till och med <em>(vid en period)</em>', "date")}
+      ${field("tFrom", 'Klockslag från <em>(valfritt)</em>', "time", 'step="300"')}
+      ${field("tTo", 'Klockslag till', "time", 'step="300"')}
+    </div>
+    <div id="notice"></div>
+    <h3>Förtroendemän som begär ledighet <span class="req">*</span></h3>
+    ${CFG.fortroendeman.length ? `<div class="quick" id="quick"></div>` : ""}
+    <div class="persons" id="persons"></div>
+    <button type="button" class="btn btn-ghost" data-act="add-person" style="margin-top:8px">+ Lägg till förtroendeman</button>
+    <div class="sum" id="sum"></div>
+  </div></section>
+  <section class="card sec" aria-labelledby="h2s"><header><span class="no">2</span><h2 id="h2s">Vad ledigheten avser</h2></header><div class="body">
+    <fieldset class="fld" id="typer-f"><legend>Typ av fackligt arbete <span class="req">*</span> <span class="opt">(markera det som gäller)</span></legend>
+      <div class="checks">${CFG.typer.map(t => `<label class="check"><input type="checkbox" data-typ="${esc(t)}">${esc(t)}</label>`).join("")}
+      ${CFG.annatTillatet ? `<label class="check"><input type="checkbox" data-k="annatOn" id="f-annatOn">Annat (beskriv nedan)</label>` : ""}</div>
+    </fieldset>
+    ${CFG.annatTillatet ? `<label class="fld hide" id="w-annat" style="margin-top:8px"><span>Beskriv annat fackligt arbete <span class="req">*</span></span><input type="text" data-k="annat" id="f-annat"></label>` : ""}
+    <div class="qs" style="margin-top:18px">${q2.map(qHTML).join("")}</div>
+  </div></section>
+  ${q3.length ? `<section class="card sec" aria-labelledby="h3s"><header><span class="no">3</span><h2 id="h3s">Omfattning och motivering</h2></header><div class="body"><div class="qs">${q3.map(qHTML).join("")}</div></div></section>` : ""}
+  <section class="card sec" aria-labelledby="h4s"><header><span class="no">${q3.length ? 4 : 3}</span><h2 id="h4s">Skickas av</h2></header><div class="body">
+    <div class="grid">${field("signatur", 'Namnförtydligande och uppdrag <span class="req">*</span>', "text", 'span2 placeholder="T.ex. Anna Svensson, ordförande"')}</div>
+    <p class="lead" style="margin-top:10px">Begäran skickas från ditt eget mejl. Det ersätter underskriften på pappersblanketten.</p>
+  </div></section>
+  <section class="card send" aria-labelledby="hs"><div class="body">
+    <h2 id="hs" style="font-size:22px;font-weight:740">Skicka begäran</h2>
+    <div id="status"></div>
+    <div class="actions">
+      <a class="btn btn-primary" id="b-mail" href="#">Öppna i mejlprogrammet</a>
+      <button type="button" class="btn" data-act="copy">Kopiera text</button>
+      <button type="button" class="btn btn-ghost" data-act="reset">Töm formuläret</button>
+    </div>
+    <div class="addr" id="addr"></div>
+    <div id="copy-fb"></div>
+    <details class="pv"><summary>Visa texten som skickas</summary><pre class="preview" id="pv"></pre></details>
+  </div></section>
+  </form>`;
+  $$("[data-k]", main).forEach(el => { if (el.type === "checkbox") el.checked = !!D[el.dataset.k]; else el.value = D[el.dataset.k] ?? ""; });
+  $$("[data-typ]", main).forEach(el => { el.checked = D.typer.includes(el.dataset.typ); });
+  $$("[data-q]", main).forEach(el => { const v = D.answers[el.dataset.q] ?? ""; if (el.type === "radio") el.checked = el.value === v; else el.value = v; });
+  renderPersons(); updateRequest();
+}
+function renderPersons(){
+  const box = $("#persons"); if (!box) return;
+  const up = CFG.uppdrag.map(u => `<option value="${esc(u)}">`).join("");
+  const names = CFG.fortroendeman.map(p => `<option value="${esc(p.namn)}">`).join("");
+  box.innerHTML = `<datalist id="dl-upp">${up}</datalist><datalist id="dl-namn">${names}</datalist>` + D.persons.map((p, i) => `<div class="person" data-row="${i}">
+    <label class="fld p-name"><span>Namn</span><input type="text" list="dl-namn" data-p="${i}" data-pf="name" id="p-${i}-name" autocomplete="off"></label>
+    <label class="fld p-upp"><span>Uppdrag i klubben</span><input type="text" list="dl-upp" data-p="${i}" data-pf="uppdrag" autocomplete="off"></label>
+    <label class="fld"><span>Begärd tid (h)</span><input type="number" inputmode="decimal" min="0" step="0.25" data-p="${i}" data-pf="hours" id="p-${i}-hours"></label>
+    <label class="fld"><span>Varav förb. (h)</span><input type="number" inputmode="decimal" min="0" step="0.25" data-p="${i}" data-pf="prep" id="p-${i}-prep"></label>
+    <button type="button" class="btn-x" data-act="del-person" data-i="${i}" aria-label="Ta bort rad ${i + 1}"${D.persons.length < 2 ? " disabled style=\"visibility:hidden\"" : ""}>×</button>
+  </div>`).join("");
+  $$("[data-p]", box).forEach(el => { el.value = D.persons[+el.dataset.p][el.dataset.pf] ?? ""; });
+  renderQuick();
+}
+function renderQuick(){
+  const q = $("#quick"); if (!q) return;
+  const used = new Set(D.persons.map(p => clean1(p.name).toLowerCase()));
+  const left = CFG.fortroendeman.filter(p => !used.has(p.namn.toLowerCase()));
+  q.innerHTML = left.length ? `<span class="muted" style="font-size:13.5px;align-self:center">Snabbval:</span>` + left.map(p => `<button type="button" class="chipbtn" data-act="quick" data-n="${esc(p.namn)}">+ ${esc(p.namn)}${p.uppdrag ? ` <span class="muted">· ${esc(p.uppdrag)}</span>` : ""}</button>`).join("") : "";
+}
+function requestMissing(){
+  const m = [];
+  const need = (ok, text, id) => { if (!ok) m.push({ text, id }); };
+  need(clean1(D.klubb), "Facklig organisation / klubb", "f-klubb");
+  need(clean1(D.kontakt), "Kontaktperson", "f-kontakt");
+  need(clean1(D.telefon), "Telefon", "f-telefon");
+  need(RE_DATE.test(D.dateFrom), "Datum för ledigheten", "f-dateFrom");
+  if (RE_DATE.test(D.dateFrom) && D.dateTo && D.dateTo < D.dateFrom) m.push({ text: "Till och med-datumet är före startdatumet", id: "f-dateTo" });
+  if ((D.tFrom && !D.tTo) || (!D.tFrom && D.tTo)) m.push({ text: "Fyll i båda klockslagen, eller inget", id: D.tFrom ? "f-tTo" : "f-tFrom" });
+  else if (D.tFrom && D.tTo && D.tTo <= D.tFrom) m.push({ text: "Klockslaget till måste vara efter från", id: "f-tTo" });
+  const P = D.persons.filter(p => clean1(p.name));
+  if (!P.length) m.push({ text: "Minst en förtroendeman", id: "p-0-name" });
+  D.persons.forEach((p, i) => {
+    if (!clean1(p.name)) { if (num(p.hours) && P.length) m.push({ text: `Namn på rad ${i + 1}`, id: `p-${i}-name` }); return; }
+    if (!(num(p.hours) > 0)) m.push({ text: `Begärd tid för ${clean1(p.name)}`, id: `p-${i}-hours` });
+    else if (num(p.prep) > num(p.hours)) m.push({ text: `Förberedelsen för ${clean1(p.name)} är mer än begärd tid`, id: `p-${i}-prep` });
+  });
+  need(D.typer.length || D.annatOn, "Typ av fackligt arbete", "typer-f");
+  if (D.annatOn) need(clean1(D.annat), "Beskrivning av annat fackligt arbete", "f-annat");
+  for (const q of visibleQs(D.answers)) if (q.krav) need(String(D.answers[q.id] || "").trim(), q.text.replace(/[?:]\s*$/, ""), "q-" + q.id);
+  need(clean1(D.signatur), "Namnförtydligande och uppdrag", "f-signatur");
+  return m;
+}
+function requestMeta(){
+  const si = shortInfo(D.dateFrom);
+  return { today: todayStr(), questions: visibleQs(D.answers), short: !!(si && si.short), days: si ? si.days : 0, limit: CFG.dagarInnan };
+}
+function fill(tpl, map){ return String(tpl || "").replace(/\{(\w+)\}/g, (all, k) => map[k] ?? all); }
+function updateRequest(){
+  if (!$("#f")) return;
+  // villkorade frågor
+  const vis = new Set(visibleQs(D.answers).map(q => q.id));
+  $$("[data-qwrap]").forEach(w => w.classList.toggle("hide", !vis.has(w.dataset.qwrap)));
+  const wa = $("#w-annat"); if (wa) wa.classList.toggle("hide", !D.annatOn);
+  // varsel
+  const si = shortInfo(D.dateFrom), nb = $("#notice");
+  nb.innerHTML = !si ? "" : si.past ? `<div class="note bad">Datumet har redan passerat. Kontrollera datum för ledigheten.</div>`
+    : si.short ? `<div class="note warn">Ledigheten är om ${si.days} ${si.days === 1 ? "arbetsdag" : "arbetsdagar"}. Riktlinjen är minst ${CFG.dagarInnan}. Det går bra vid akuta ärenden – förklara gärna varför under ”Beskriv kort ärendet”.</div>` : "";
+  // summa
+  const P = D.persons.filter(p => clean1(p.name));
+  const sum = P.reduce((s, p) => s + num(p.hours), 0), prep = P.reduce((s, p) => s + num(p.prep), 0);
+  $("#sum").innerHTML = `<span><b>${fmtH(sum)}</b> timmar totalt</span><span class="muted num">varav förberedelse ${fmtH(prep)} h · ${P.length} ${P.length === 1 ? "person" : "personer"}</span>`;
+  // skicka
+  const miss = requestMissing(), meta = requestMeta(), text = buildRequestText(D, meta);
+  const subj = fill(CFG.amne, { datum: D.dateFrom || "", klubb: clean1(D.klubb) });
+  const href = mailto(subj, text);
+  $("#pv").textContent = text;
+  const bm = $("#b-mail"); bm.href = href; bm.setAttribute("aria-disabled", String(miss.length > 0));
+  $("#status").innerHTML = miss.length
+    ? `<p style="margin:8px 0 0">Kvar att fylla i:</p><ul class="todo">${miss.map(x => `<li><button type="button" data-go="${esc(x.id)}">${esc(x.text)}</button></li>`).join("")}</ul>`
+    : `<p class="ready" style="margin:8px 0 0">✓ Allt är ifyllt. Begäran gäller ${fmtH(sum)} timmar för ${P.length} ${P.length === 1 ? "person" : "personer"}.</p>`
+      + (href.length > 1900 ? `<div class="note warn">Mejlet är långt. Om texten blir avkapad i ditt mejlprogram: använd <b>Kopiera text</b> och klistra in i ett nytt mejl.</div>` : "");
+  const to = addrList(CFG.till);
+  $("#addr").textContent = to.length ? "Till: " + to.join(", ") + (addrList(CFG.kopia).length ? " · Kopia: " + addrList(CFG.kopia).join(", ") : "") : "Ingen mottagare är inställd – skriv in adressen själv i mejlet.";
+  $$(".miss").forEach(el => el.classList.remove("miss"));
+  if (tried) miss.forEach(x => { const el = document.getElementById(x.id); if (el) el.classList.add("miss"); });
+}
+function goTo(id){
+  const el = document.getElementById(id); if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  const f = el.matches("input,textarea,select") ? el : $("input,textarea", el);
+  if (f) setTimeout(() => f.focus({ preventScroll: true }), 300);
+}
+
+/* ---------- Återrapport ---------- */
+function renderReport(){
+  main.innerHTML = `<section class="card sec" aria-labelledby="hr1"><header><span class="no">6</span><h2 id="hr1">Uppföljning efter ledigheten</h2></header><div class="body">
+    <p class="lead">Rapportera hur mycket tid som faktiskt togs ut. Uppgifterna används i den gemensamma kvartalsuppföljningen.</p>
+    <div class="grid" style="margin-top:12px">
+      <label class="fld span2"><span>Ärendenummer <span class="opt">(står i beskedet, t.ex. FT-2026-004)</span></span><input type="text" data-r="arende" id="r-arende" autocapitalize="characters" placeholder="FT-"></label>
+      <label class="fld span2"><span>Facklig organisation / klubb <span class="req">*</span></span><input type="text" data-r="klubb" id="r-klubb"></label>
+      <label class="fld"><span>Datum för ledigheten <span class="req">*</span></span><input type="date" data-r="dateFrom" id="r-dateFrom"></label>
+      <label class="fld"><span>Till och med <em>(vid en period)</em></span><input type="date" data-r="dateTo" id="r-dateTo"></label>
+    </div>
+    <h3>Faktiskt uttagen tid <span class="req">*</span></h3>
+    <div class="persons" id="rpersons"></div>
+    <button type="button" class="btn btn-ghost" data-act="add-rperson" style="margin-top:8px">+ Lägg till förtroendeman</button>
+    <div class="grid" style="margin-top:16px">
+      <label class="fld span2"><span>Skickas av – namn och uppdrag <span class="req">*</span></span><input type="text" data-r="signatur" id="r-signatur" placeholder="T.ex. Anna Svensson, ordförande"></label>
+    </div>
+  </div></section>
+  <section class="card send"><div class="body">
+    <h2 style="font-size:22px;font-weight:740">Skicka återrapport</h2>
+    <div id="rstatus"></div>
+    <div class="actions">
+      <a class="btn btn-primary" id="rb-mail" href="#">Öppna i mejlprogrammet</a>
+      <button type="button" class="btn" data-act="rcopy">Kopiera text</button>
+      <button type="button" class="btn btn-ghost" data-act="rreset">Töm</button>
+    </div>
+    <div class="addr" id="raddr"></div><div id="rcopy-fb"></div>
+    <details class="pv"><summary>Visa texten som skickas</summary><pre class="preview" id="rpv"></pre></details>
+  </div></section>`;
+  $$("[data-r]", main).forEach(el => { el.value = R[el.dataset.r] ?? ""; });
+  renderRPersons(); updateReport();
+}
+function renderRPersons(){
+  const box = $("#rpersons"); if (!box) return;
+  box.innerHTML = `<datalist id="dl-namn2">${CFG.fortroendeman.map(p => `<option value="${esc(p.namn)}">`).join("")}</datalist>` + R.persons.map((p, i) => `<div class="person rep">
+    <label class="fld p-name"><span>Namn</span><input type="text" list="dl-namn2" data-rp="${i}" data-pf="name" id="rp-${i}-name" autocomplete="off"></label>
+    <label class="fld"><span>Uttaget (h)</span><input type="number" inputmode="decimal" min="0" step="0.25" data-rp="${i}" data-pf="actual" id="rp-${i}-actual"></label>
+    <label class="fld p-dev"><span>Avvikelse mot beviljad tid och orsak</span><input type="text" data-rp="${i}" data-pf="dev" placeholder="Tomt = ingen avvikelse"></label>
+    <button type="button" class="btn-x" data-act="del-rperson" data-i="${i}" aria-label="Ta bort rad ${i + 1}"${R.persons.length < 2 ? " disabled style=\"visibility:hidden\"" : ""}>×</button>
+  </div>`).join("");
+  $$("[data-rp]", box).forEach(el => { el.value = R.persons[+el.dataset.rp][el.dataset.pf] ?? ""; });
+}
+function reportMissing(){
+  const m = [], need = (ok, text, id) => { if (!ok) m.push({ text, id }); };
+  need(clean1(R.klubb), "Facklig organisation / klubb", "r-klubb");
+  need(RE_DATE.test(R.dateFrom), "Datum för ledigheten", "r-dateFrom");
+  const P = R.persons.filter(p => clean1(p.name));
+  if (!P.length) m.push({ text: "Minst en förtroendeman", id: "rp-0-name" });
+  R.persons.forEach((p, i) => { if (clean1(p.name) && String(p.actual).trim() === "") m.push({ text: `Uttagen tid för ${clean1(p.name)}`, id: `rp-${i}-actual` }); });
+  need(clean1(R.signatur), "Namn och uppdrag", "r-signatur");
+  return m;
+}
+function updateReport(){
+  if (!$("#rpersons")) return;
+  const miss = reportMissing(), text = buildReportText(R, { today: todayStr() });
+  const href = mailto(fill(CFG.amneRapport, { arende: clean1(R.arende).toUpperCase() || "", datum: R.dateFrom || "", klubb: clean1(R.klubb) }), text);
+  $("#rpv").textContent = text;
+  const bm = $("#rb-mail"); bm.href = href; bm.setAttribute("aria-disabled", String(miss.length > 0));
+  const P = R.persons.filter(p => clean1(p.name)), sum = P.reduce((s, p) => s + num(p.actual), 0);
+  $("#rstatus").innerHTML = miss.length
+    ? `<p style="margin:8px 0 0">Kvar att fylla i:</p><ul class="todo">${miss.map(x => `<li><button type="button" data-go="${esc(x.id)}">${esc(x.text)}</button></li>`).join("")}</ul>`
+    : `<p class="ready" style="margin:8px 0 0">✓ Klart att skicka: ${fmtH(sum)} timmar uttagna.</p>` + (clean1(R.arende) ? "" : `<div class="note warn">Inget ärendenummer angivet. Det går bra, men med numret kopplas rapporten direkt till rätt ärende.</div>`);
+  const to = addrList(CFG.till);
+  $("#raddr").textContent = to.length ? "Till: " + to.join(", ") : "Ingen mottagare är inställd – skriv in adressen själv i mejlet.";
+  $$(".miss").forEach(el => el.classList.remove("miss"));
+  if (triedR) miss.forEach(x => { const el = document.getElementById(x.id); if (el) el.classList.add("miss"); });
+}
+
+/* ---------- Inställningar (sparas genom att ladda ner en ny fil) ---------- */
+function renderAdmin(){
+  if (!A) A = clone(CFG);
+  const ta = arr => esc(arr.join("\n"));
+  main.innerHTML = `<div class="ad">
+  <div class="card pad"><h2>Inställningar</h2>
+    <p>Sidan ligger som en fil (t.ex. på GitHub Pages) och kan inte spara själv. Gör dina ändringar, förhandsgranska, och <b>ladda ner den uppdaterade sidan</b>. Ersätt sedan den gamla filen med den nya.</p>
+    <div class="actions" style="margin-top:0">
+      <button type="button" class="btn btn-primary" data-act="ad-download">Ladda ner uppdaterad sida</button>
+      <button type="button" class="btn" data-act="ad-preview">Förhandsgranska formuläret</button>
+      <button type="button" class="btn" data-act="ad-copy">Kopiera inställningar</button>
+      <button type="button" class="btn btn-ghost" data-act="ad-import">Klistra in inställningar…</button>
+    </div>
+    <div id="ad-fb"></div>
+  </div>
+  <div class="card pad"><h2>Mottagare</h2><p>Begäran och återrapport öppnas som ett färdigt mejl till de här adresserna. Flera adresser skiljs med semikolon.</p>
+    <div class="grid">
+      <label class="fld span2"><span>Mottagare i texten <em>(”Lämna begäran till …”)</em></span><input type="text" data-a="mottagareNamn"></label>
+      <label class="fld span2"><span>Till</span><input type="text" data-a="till" placeholder="personal@adlibris.com"></label>
+      <label class="fld"><span>Kopia</span><input type="text" data-a="kopia"></label>
+      <label class="fld"><span>Dold kopia</span><input type="text" data-a="dold"></label>
+      <label class="fld span2"><span>Ämnesrad, begäran <em>({datum}, {klubb})</em></span><input type="text" data-a="amne"></label>
+      <label class="fld span2"><span>Ämnesrad, återrapport <em>({arende}, {datum})</em></span><input type="text" data-a="amneRapport"></label>
+    </div></div>
+  <div class="card pad"><h2>Regler och förval</h2>
+    <div class="grid">
+      <label class="fld"><span>Lämnas senast (arbetsdagar före)</span><input type="number" min="0" max="60" data-a="dagarInnan"></label>
+      <label class="fld"><span>Klubb (förifyllt)</span><input type="text" data-a="klubb"></label>
+      <label class="check span2"><input type="checkbox" data-ab="annatTillatet"> Visa ”Annat (beskriv)” bland typerna</label>
+    </div></div>
+  <div class="card pad"><h2>Förtroendemän (snabbval)</h2><p>Visas som knappar så att man slipper skriva namnen. Man kan ändå skriva in andra namn.</p>
+    <div style="display:grid;gap:8px">${A.fortroendeman.map((p, i) => `<div class="mini"><input type="text" data-fm="${i}" data-f="namn" value="${esc(p.namn)}" aria-label="Namn"><input type="text" list="dl-upp-a" data-fm="${i}" data-f="uppdrag" value="${esc(p.uppdrag)}" aria-label="Uppdrag"><button type="button" class="btn-x" data-act="fm-del" data-i="${i}" aria-label="Ta bort">×</button></div>`).join("") || '<p class="muted" style="margin:0">Inga förtroendemän inlagda.</p>'}</div>
+    <datalist id="dl-upp-a">${A.uppdrag.map(u => `<option value="${esc(u)}">`).join("")}</datalist>
+    <button type="button" class="btn btn-sm" data-act="fm-add" style="margin-top:10px">+ Lägg till</button></div>
+  <div class="card pad"><h2>Listor</h2><p>En rad per alternativ.</p>
+    <div class="grid">
+      <label class="fld"><span>Uppdrag i klubben</span><textarea rows="7" data-al="uppdrag">${ta(A.uppdrag)}</textarea></label>
+      <label class="fld"><span>Typ av fackligt arbete</span><textarea rows="7" data-al="typer">${ta(A.typer)}</textarea></label>
+    </div></div>
+  <div class="card pad"><h2>Frågor</h2><p>Frågorna i del 2 och 3. Registret läser in vilka frågor som helst, så du kan ändra fritt.</p>
+    <div style="display:grid;gap:10px">${A.fragor.map((q, i) => `<div class="qrow">
+      <textarea rows="2" data-qa="${i}" data-f="text" aria-label="Fråga ${i + 1}">${esc(q.text)}</textarea>
+      <div class="ctl">
+        <select data-qa="${i}" data-f="del" aria-label="Del"><option value="2"${q.del === 2 ? " selected" : ""}>Del 2</option><option value="3"${q.del === 3 ? " selected" : ""}>Del 3</option></select>
+        <select data-qa="${i}" data-f="typ" aria-label="Svarstyp"><option value="lang"${q.typ === "lang" ? " selected" : ""}>Lång text</option><option value="kort"${q.typ === "kort" ? " selected" : ""}>Kort text</option><option value="val"${q.typ === "val" ? " selected" : ""}>Val</option></select>
+        <label class="check" style="min-height:0"><input type="checkbox" data-qa="${i}" data-f="krav"${q.krav ? " checked" : ""}> Obligatorisk</label>
+        <span style="margin-left:auto"></span>
+        <button type="button" class="btn btn-sm" data-act="q-up" data-i="${i}" aria-label="Flytta upp"${i ? "" : " disabled"}>↑</button>
+        <button type="button" class="btn btn-sm" data-act="q-down" data-i="${i}" aria-label="Flytta ner"${i < A.fragor.length - 1 ? "" : " disabled"}>↓</button>
+        <button type="button" class="btn-x" data-act="q-del" data-i="${i}" aria-label="Ta bort fråga">×</button>
+      </div>
+      ${q.typ === "val" ? `<label class="fld"><span style="font-size:13px">Alternativ, skilj med semikolon</span><input type="text" data-qa="${i}" data-f="val" value="${esc(q.val.join("; "))}"></label>` : ""}
+      ${q.visaOm ? `<span class="muted" style="font-size:13px">Visas bara när ”${esc((A.fragor.find(x => x.id === q.visaOm.id) || { text: "?" }).text)}” besvaras med ${esc(q.visaOm.svar.join(" eller "))}.</span>` : ""}
+    </div>`).join("")}</div>
+    <button type="button" class="btn btn-sm" data-act="q-add" style="margin-top:10px">+ Lägg till fråga</button></div>
+  <div class="card pad"><h2>Introtext</h2><p>Visas under ”Om underlaget”. Tom rad ger nytt stycke.</p><textarea rows="9" data-a="intro">${esc(A.intro)}</textarea></div>
+  </div>`;
+  $$("[data-a]", main).forEach(el => { el.value = A[el.dataset.a] ?? ""; });
+  $$("[data-ab]", main).forEach(el => { el.checked = !!A[el.dataset.ab]; });
+}
+function adminInput(e){
+  const el = e.target; if (!A) return;
+  if (el.dataset.a) A[el.dataset.a] = el.type === "number" ? el.value : el.value;
+  else if (el.dataset.ab) A[el.dataset.ab] = el.checked;
+  else if (el.dataset.al) A[el.dataset.al] = el.value.split("\n").map(s => s.trim()).filter(Boolean);
+  else if (el.dataset.fm !== undefined) A.fortroendeman[+el.dataset.fm][el.dataset.f] = el.value;
+  else if (el.dataset.qa !== undefined){
+    const q = A.fragor[+el.dataset.qa], f = el.dataset.f;
+    if (f === "krav") q.krav = el.checked;
+    else if (f === "del") q.del = +el.value;
+    else if (f === "val") q.val = el.value.split(";").map(s => s.trim()).filter(Boolean);
+    else if (f === "typ"){ q.typ = el.value; if (q.typ === "val" && !q.val.length) q.val = ["Ja", "Nej"]; renderAdmin(); }
+    else q[f] = el.value;
+  }
+}
+function newFileText(){
+  const json = JSON.stringify(normCfg(A), null, 2).replace(/</g, "\\u003c");
+  const re = /(<script type="application\/json" id="cfg">)[\s\S]*?(<\/script>)/;
+  if (!re.test(PRISTINE)) return null;
+  return PRISTINE.replace(re, (all, a, b) => a + "\n" + json + "\n" + b);
+}
+
+/* ---------- Routing och händelser ---------- */
+function setView(v){
+  if (!["begaran", "aterrapport", "installningar"].includes(v)) v = "begaran";
+  view = v;
+  $("#tab-admin").classList.toggle("hide", v !== "installningar");
+  $$(".tab").forEach(t => t.dataset.view === v ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"));
+  $("#h-klubb").textContent = CFG.klubb || " ";
+  $("#h-title").textContent = v === "aterrapport" ? "Återrapport av uttagen facklig tid" : v === "installningar" ? "Inställningar för formuläret" : "Begäran om betald ledighet för fackligt uppdrag";
+  let pv = $(".pvbar"); if (pv) pv.remove();
+  if (PREVIEW && v !== "installningar"){
+    pv = document.createElement("div"); pv.className = "pvbar";
+    pv.innerHTML = 'Förhandsgranskning av osparade inställningar. <a href="#installningar">Tillbaka till inställningar</a>';
+    document.body.prepend(pv);
+  }
+  if (v === "begaran") renderRequest(); else if (v === "aterrapport") renderReport(); else renderAdmin();
+}
+window.addEventListener("hashchange", () => setView(location.hash.slice(1)));
+
+document.addEventListener("input", e => {
+  const el = e.target;
+  if (view === "installningar"){ adminInput(e); return; }
+  if (view === "begaran"){
+    if (el.dataset.k){ D[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value; if (["klubb", "kontakt", "telefon", "mejl", "signatur"].includes(el.dataset.k)) remember(); if (el.dataset.k === "klubb") $("#h-klubb").textContent = el.value || " "; }
+    else if (el.dataset.typ){ D.typer = $$("[data-typ]").filter(x => x.checked).map(x => x.dataset.typ); }
+    else if (el.dataset.q){ D.answers[el.dataset.q] = el.value; }
+    else if (el.dataset.p !== undefined){ D.persons[+el.dataset.p][el.dataset.pf] = el.value; if (el.dataset.pf === "name"){ const hit = CFG.fortroendeman.find(p => p.namn.toLowerCase() === el.value.trim().toLowerCase()); const row = D.persons[+el.dataset.p]; if (hit && !row.uppdrag && hit.uppdrag){ row.uppdrag = hit.uppdrag; const u = $(`[data-p="${el.dataset.p}"][data-pf="uppdrag"]`); if (u) u.value = hit.uppdrag; } renderQuick(); } }
+    updateRequest();
+  } else {
+    if (el.dataset.r){ R[el.dataset.r] = el.value; if (el.dataset.r === "signatur" || el.dataset.r === "klubb"){ D[el.dataset.r] = el.value; remember(); } }
+    else if (el.dataset.rp !== undefined) R.persons[+el.dataset.rp][el.dataset.pf] = el.value;
+    updateReport();
+  }
+});
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, a"); if (!t) return;
+  if (t.dataset.go){ goTo(t.dataset.go); return; }
+  if (t.id === "b-mail" || t.id === "rb-mail"){
+    const isReq = t.id === "b-mail", miss = isReq ? requestMissing() : reportMissing();
+    if (miss.length){ e.preventDefault(); if (isReq) tried = true; else triedR = true; isReq ? updateRequest() : updateReport(); goTo(miss[0].id); toast("Fyll i det som saknas först"); }
+    return;
+  }
+  const act = t.dataset.act; if (!act) return;
+  const i = +t.dataset.i;
+  if (act === "add-person"){ D.persons.push(emptyPerson()); renderPersons(); updateRequest(); setTimeout(() => { const el = document.getElementById(`p-${D.persons.length - 1}-name`); if (el) el.focus(); }, 20); }
+  else if (act === "del-person"){ D.persons.splice(i, 1); if (!D.persons.length) D.persons.push(emptyPerson()); renderPersons(); updateRequest(); }
+  else if (act === "quick"){
+    const p = CFG.fortroendeman.find(x => x.namn === t.dataset.n); if (!p) return;
+    const blank = D.persons.findIndex(x => !clean1(x.name));
+    const row = { name: p.namn, uppdrag: p.uppdrag, hours: "", prep: "" };
+    if (blank >= 0) D.persons[blank] = Object.assign(D.persons[blank], { name: p.namn, uppdrag: D.persons[blank].uppdrag || p.uppdrag }); else D.persons.push(row);
+    renderPersons(); updateRequest();
+    const idx = blank >= 0 ? blank : D.persons.length - 1; const h = document.getElementById(`p-${idx}-hours`); if (h) h.focus();
+  }
+  else if (act === "copy"){
+    if (requestMissing().length){ tried = true; updateRequest(); goTo(requestMissing()[0].id); toast("Fyll i det som saknas först"); return; }
+    copyText(buildRequestText(D, requestMeta()), $("#copy-fb"));
+  }
+  else if (act === "reset"){ if (t.dataset.sure){ D = freshDraft(); tried = false; renderRequest(); window.scrollTo(0, 0); } else { t.dataset.sure = "1"; t.textContent = "Klicka igen för att tömma"; setTimeout(() => { if (t.isConnected){ delete t.dataset.sure; t.textContent = "Töm formuläret"; } }, 4000); } }
+  else if (act === "add-rperson"){ R.persons.push({ name: "", actual: "", dev: "" }); renderRPersons(); updateReport(); }
+  else if (act === "del-rperson"){ R.persons.splice(i, 1); if (!R.persons.length) R.persons.push({ name: "", actual: "", dev: "" }); renderRPersons(); updateReport(); }
+  else if (act === "rcopy"){
+    if (reportMissing().length){ triedR = true; updateReport(); goTo(reportMissing()[0].id); toast("Fyll i det som saknas först"); return; }
+    copyText(buildReportText(R, { today: todayStr() }), $("#rcopy-fb"));
+  }
+  else if (act === "rreset"){ R = freshReport(); triedR = false; renderReport(); }
+  else if (act === "fm-add"){ A.fortroendeman.push({ namn: "", uppdrag: "" }); renderAdmin(); }
+  else if (act === "fm-del"){ A.fortroendeman.splice(i, 1); renderAdmin(); }
+  else if (act === "q-add"){ A.fragor.push({ id: uid(), del: 3, text: "Ny fråga", typ: "lang", val: [], krav: false, visaOm: null }); renderAdmin(); }
+  else if (act === "q-del"){ const id = A.fragor[i].id; A.fragor.splice(i, 1); A.fragor.forEach(q => { if (q.visaOm && q.visaOm.id === id) q.visaOm = null; }); renderAdmin(); }
+  else if (act === "q-up" && i > 0){ [A.fragor[i - 1], A.fragor[i]] = [A.fragor[i], A.fragor[i - 1]]; renderAdmin(); }
+  else if (act === "q-down" && i < A.fragor.length - 1){ [A.fragor[i + 1], A.fragor[i]] = [A.fragor[i], A.fragor[i + 1]]; renderAdmin(); }
+  else if (act === "ad-preview"){ CFG = normCfg(A); PREVIEW = true; D.klubb = D.klubb || CFG.klubb; location.hash = "begaran"; }
+  else if (act === "ad-copy") copyText(JSON.stringify(normCfg(A), null, 2), $("#ad-fb"));
+  else if (act === "ad-import"){
+    const fb = $("#ad-fb");
+    fb.innerHTML = '<label class="fld" style="margin-top:12px"><span>Klistra in inställningar (JSON)</span><textarea class="copybox" id="ad-json"></textarea></label><button type="button" class="btn btn-sm" data-act="ad-import-go" style="margin-top:8px">Använd</button>';
+    $("#ad-json").focus();
+  }
+  else if (act === "ad-import-go"){
+    try { A = normCfg(JSON.parse($("#ad-json").value)); renderAdmin(); toast("Inställningarna är inlästa – ladda ner sidan för att spara"); }
+    catch (err) { toast("Texten gick inte att läsa som inställningar"); }
+  }
+  else if (act === "ad-download"){
+    const txt = newFileText(), fb = $("#ad-fb");
+    if (!txt){ toast("Kunde inte skapa filen"); return; }
+    const name = decodeURIComponent((location.pathname.split("/").pop() || "").trim()) || "fortroendeman.html";
+    try {
+      const url = URL.createObjectURL(new Blob([txt], { type: "text/html" }));
+      const a = document.createElement("a"); a.href = url; a.download = /\.html?$/i.test(name) ? name : "fortroendeman.html";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+      fb.innerHTML = `<div class="note">Filen <b>${esc(a.download)}</b> laddas ner. Ersätt den gamla filen med den nya (t.ex. ladda upp den i GitHub). Fungerar inte nedladdningen här kan du kopiera hela sidan nedan.</div><button type="button" class="btn btn-sm" data-act="ad-copypage" style="margin-top:8px">Kopiera hela sidan</button>`;
+    } catch (err) { fb.innerHTML = '<button type="button" class="btn btn-sm" data-act="ad-copypage" style="margin-top:8px">Kopiera hela sidan</button>'; }
+  }
+  else if (act === "ad-copypage"){ const txt = newFileText(); if (txt) copyText(txt, $("#ad-fb")); }
+});
+
+setView(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
