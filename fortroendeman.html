@@ -8,14 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-/* VOICE: lugn, formell blankett – samma familj som Korta ledigheter.
+/* VOICE: lugn, formell blankett i Adlibris profil (röd #d60d0d, vitt, varma gråtoner).
    IDEA: den tryckta blanketten med numrerade delar 1–4, i telefonformat.
    PICTURE: själva formuläret; numrerade delar med stora siffror.
-   COLOUR/TYPE: petrol #0a5b70 på ljusgrått, Archivo rubriker + IBM Plex Sans.
+   COLOUR/TYPE: Adlibris-röd accent på varmgrått, logga i vitt huvud; Archivo + IBM Plex Sans.
    LAYOUT: en kolumn, max 760px, skickaruta sist; inställningar på #installningar. */
-:root{--bg:#edf1f4;--surface:#fff;--surface-2:#f5f7f9;--ink:#15212b;--muted:#596876;--line:#d5dde4;--accent:#0a5b70;--accent-ink:#fff;--accent-soft:#d9ebf0;--ok:#2b7a4b;--ok-soft:#dcefe3;--warn:#975a00;--warn-soft:#fbeacb;--over:#b12a20;--over-soft:#fadfdb;--fd:"Archivo","Arial Narrow",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e151b;--surface:#16202a;--surface-2:#1b2732;--ink:#e4ecf2;--muted:#98a9b8;--line:#2a3845;--accent:#5cb6cd;--accent-ink:#04222b;--accent-soft:#163541;--ok:#6dc390;--ok-soft:#163024;--warn:#f2b44c;--warn-soft:#3a2b10;--over:#ff8b80;--over-soft:#3f1b18;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0e151b;--surface:#16202a;--surface-2:#1b2732;--ink:#e4ecf2;--muted:#98a9b8;--line:#2a3845;--accent:#5cb6cd;--accent-ink:#04222b;--accent-soft:#163541;--ok:#6dc390;--ok-soft:#163024;--warn:#f2b44c;--warn-soft:#3a2b10;--over:#ff8b80;--over-soft:#3f1b18;color-scheme:dark}
+:root{--bg:#f4f2f0;--surface:#fff;--surface-2:#f8f6f5;--ink:#1d1a19;--muted:#635c58;--line:#e0dbd7;--accent:#d60d0d;--accent-ink:#fff;--accent-soft:#fbe7e7;--ok:#2b7a4b;--ok-soft:#dcefe3;--warn:#975a00;--warn-soft:#fbeacb;--over:#b12a20;--over-soft:#fadfdb;--fd:"Archivo","Arial Narrow",system-ui,sans-serif;--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141211;--surface:#1e1b1a;--surface-2:#262221;--ink:#efeae7;--muted:#b0a69f;--line:#3a3431;--accent:#ff6b66;--accent-ink:#1c0306;--accent-soft:#3a1a19;--ok:#6dc390;--ok-soft:#163024;--warn:#f2b44c;--warn-soft:#3a2b10;--over:#ff8b80;--over-soft:#3f1b18;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141211;--surface:#1e1b1a;--surface-2:#262221;--ink:#efeae7;--muted:#b0a69f;--line:#3a3431;--accent:#ff6b66;--accent-ink:#1c0306;--accent-soft:#3a1a19;--ok:#6dc390;--ok-soft:#163024;--warn:#f2b44c;--warn-soft:#3a2b10;--over:#ff8b80;--over-soft:#3f1b18;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -28,16 +28,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.top{background:var(--accent);color:var(--accent-ink)}
-.top-in{max-width:760px;margin:0 auto;padding:22px 18px 16px}
-.kicker{margin:0 0 6px;font-size:14px;font-weight:500;opacity:.85}
+.top{background:var(--surface);color:var(--ink);border-top:5px solid var(--accent);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:18px 18px 12px}
+.logo{display:block;height:30px;width:auto;margin:0 0 16px}
+.kicker{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--muted)}
 .top h1{font-size:clamp(26px,6vw,36px);font-weight:780}
 .tabs{max-width:760px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
-.tab{padding:11px 12px 10px;border-bottom:3px solid transparent;color:inherit;opacity:.8;text-decoration:none;font-weight:500;white-space:nowrap}
-.tab[aria-current=page]{opacity:1;border-bottom-color:currentColor;font-weight:600}
+.tab{padding:11px 12px 10px;border-bottom:3px solid transparent;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-current=page]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
 </style>
 <header class="top">
   <div class="top-in">
+    <img class="logo" alt="Adlibris" width="146" height="30" src="data:image/png;base64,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">
     <p class="kicker" id="h-klubb">&nbsp;</p>
     <h1 id="h-title">Begäran om betald ledighet för fackligt uppdrag</h1>
   </div>
@@ -77,7 +80,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.45}
 .btn-x{background:transparent;border:0;color:var(--muted);font-size:22px;line-height:1;width:44px;height:44px;border-radius:8px;cursor:pointer}
 .btn-x:hover{background:var(--over-soft);color:var(--over)}
 .btn-sm{min-height:36px;padding:6px 12px;font-size:14px}
-.note{background:var(--accent-soft);border-radius:9px;padding:11px 13px;font-size:14.5px;margin:12px 0 0}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:14.5px;margin:12px 0 0}
 .note.warn{background:var(--warn-soft)}
 .note.bad{background:var(--over-soft)}
 .muted{color:var(--muted)}
